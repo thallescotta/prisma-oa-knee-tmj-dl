@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 2.4.1 – 21/12/2026
+- Correções de documentação, sem mudança nos dados nem nos números. No README, versão atualizada para 2.4.1 e Limitações corrigidas: Scopus B1 e ACM DL já foram executadas, e o que falta é Scopus B2, Web of Science, Embase e dblp.
+- `docs/bases.md`: datas das buscas (21 e 22/11/2026), ordem de deduplicação com Scopus e ACM DL e tabela-resumo com os números atuais (803 identificados, 466 após T1, 28 incluídos).
+- `src/config.py`: docstring passa a indicar v2.4.
+
 ## 2.4.0 – 25/11/2026
 - Critério de acesso alterado por orientação do Prof. Felipe: o CI4 passa a aceitar o texto completo obtido pelo Portal de Periódicos da CAPES, e não só em acesso aberto. O CE5 passa a significar "texto ainda não obtido"; os 55 registros com CE5 ainda precisam ser buscados pelo Portal CAPES.
 - Incluídos após leitura do texto completo: Berrimi e Jennane (2026, MVMI, `scopus-b1-039`) e Jung *et al.* (2023, *Oral Diseases*, PubMed 34689379, obtido pelo Portal CAPES). Total: 28 incluídos (17 de joelho e 11 de ATM); 1 registro do Scopus aguarda leitura.

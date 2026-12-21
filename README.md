@@ -14,7 +14,7 @@
 <p align="center">
   Thalles Cotta Fontainha · Orientador: Prof. Felipe da Rocha Henriques<br>
   Programa de Pós-Graduação em Instrumentação e Óptica Aplicada (PPGIO) · UFCI/RJ (antigo CEFET/RJ) e UFF<br>
-  <i>Versão 2.2.0 · buscas de 21 e 22/11/2026 · ver <a href="CHANGELOG.md">CHANGELOG</a></i>
+  <i>Versão 2.4.1 · buscas de 21 e 22/11/2026 · ver <a href="CHANGELOG.md">CHANGELOG</a></i>
 </p>
 
 ---
@@ -136,7 +136,7 @@ assets/       logotipos da UFCI/RJ e do PPGIO
 ## Limitações
 
 - Revisão estruturada, não revisão sistemática completa: um único revisor fez a triagem, e não há avaliação de risco de viés.
-- Scopus, Web of Science, Embase, ACM DL e dblp ainda não foram executadas.
+- Scopus B2 (zero relatado, implausível) e Web of Science (consulta recusada pela interface) precisam ser executados de novo. Embase e dblp não foram executadas.
 - Desde a v2.4.0, o CI4 aceita texto obtido pelo Portal CAPES, e não só em acesso aberto. Os 55 registros com CE5 ainda precisam ser buscados pelo Portal CAPES; cada um que for obtido volta para a leitura do texto completo.
 - Dois estudos de acesso aberto foram excluídos por CE10, porque o PDF não pôde ser obtido em 21/11/2026: Manfredonia et al. (2024), cujo download na SciTePress exige CAPTCHA e falhou, e Yan (2021), cujo site (Hindawi/Wiley) bloqueou o acesso. Se forem obtidos depois, voltam para a avaliação de texto completo.
 - Alguns incluídos vêm de periódicos de menor impacto. A inclusão segue os critérios, não a qualidade do periódico; a qualidade é discutida na síntese da tese.

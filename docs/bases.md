@@ -1,14 +1,14 @@
 # Como a busca foi feita em cada base
 
-Todas as buscas foram feitas em **21/11/2026**, com período de publicação **2021–2026**. As strings exatas estão em `src/config.py`. Este arquivo explica como cada base foi consultada, que filtros foram usados e o que foi exportado.
+As buscas foram feitas em **21/11/2026** (PubMed, IEEE Xplore, Europe PMC, SciELO, BVS/LILACS, SBC OpenLib, arXiv e Semantic Scholar) e em **22/11/2026** (Scopus, Web of Science e ACM Digital Library, pelo Portal CAPES), com período de publicação **2021–2026**. As strings exatas estão em `src/config.py`. Este arquivo explica como cada base foi consultada, que filtros foram usados e o que foi exportado.
 
-Ordem de deduplicação: PubMed → IEEE Xplore → Europe PMC → SciELO → BVS/LILACS → SBC OpenLib → arXiv → Semantic Scholar. Quando um registro aparece em mais de uma base, ele vale só na primeira. Nas seguintes ele é marcado como duplicata (CE6). A comparação usa PMID, DOI e título.
+Ordem de deduplicação: PubMed → IEEE Xplore → Europe PMC → SciELO → BVS/LILACS → SBC OpenLib → arXiv → Semantic Scholar → Scopus → ACM Digital Library. Quando um registro aparece em mais de uma base, ele vale só na primeira. Nas seguintes ele é marcado como duplicata (CE6). A comparação usa PMID, DOI e título.
 
 ## Resumo
 
 | Área | Base | Interface | Strings | Registros | Novos (após T1) | Incluídos |
 |---|---|---|---|---|---|---|
-| Saúde | PubMed/MEDLINE | API E-utilities (`src/search_pubmed.py`) | B1, B2 | 98 | 98 | 14 |
+| Saúde | PubMed/MEDLINE | API E-utilities (`src/search_pubmed.py`) | B1, B2 | 98 | 98 | 15 |
 | Computação | IEEE Xplore | Command Search, campo *Abstract* (`src/search_ieee.py` com chave) | B1, B2 | 29 | 27 | 1 |
 | Saúde | Europe PMC | API REST, campo `TITLE_ABS` (`src/search_europepmc.py`) | B1, B2 | 97 | 27 | 1 |
 | Saúde | SciELO | Busca do site (search.scielo.org), todos os índices | S1 | 2 | 1 | 0 |
@@ -16,7 +16,9 @@ Ordem de deduplicação: PubMed → IEEE Xplore → Europe PMC → SciELO → BV
 | Computação | SBC OpenLib | Busca de cada série (SBCAS e SBCAS Estendido) | S2 | 4 | 4 | 0 |
 | Computação | arXiv | API (`src/search_arxiv.py`), campo `abs` | B1, B2 | 8 | 6 | 0 |
 | Computação | Semantic Scholar | Graph API, *bulk search* (`src/search_semanticscholar.py`) | B1, B2 | 207 | 86 | 9 |
-| | **Total** | | | **449** | **252** | **25** |
+| Multidisciplinar | Scopus | Advanced search, Portal CAPES (manual) | B1 | 353 | 214 | 2 |
+| Computação | ACM Digital Library | Busca avançada, Portal CAPES (manual) | B1, B2 | 1 | 0 | 0 |
+| | **Total** | | | **803** | **466** | **28** |
 
 ## PubMed/MEDLINE (saúde)
 
@@ -68,7 +70,7 @@ Ordem de deduplicação: PubMed → IEEE Xplore → Europe PMC → SciELO → BV
 - **Strings:** B1 e B2 na sintaxe da *bulk search* (`+` = AND, `|` = OR), aplicadas a título e resumo.
 - **Filtro:** `year=2021-2026`.
 - **Resultado:** B1 = 171; B2 = 36. Destes, 84 já estavam no PubMed ou na Europe PMC (mesmo PMID) e 37 eram duplicatas do IEEE, do arXiv ou de *preprints* da Europe PMC.
-- **Por que esta base:** ela cobre anais de computação (IEEE, ACM, Springer, SciTePress) e periódicos fora do MEDLINE. Foi daqui que vieram 9 dos 25 incluídos, entre eles o estudo de Guida et al. (2021), que na v1.0 só tinha entrado por busca manual.
+- **Por que esta base:** ela cobre anais de computação (IEEE, ACM, Springer, SciTePress) e periódicos fora do MEDLINE. Foi daqui que vieram 9 dos 28 incluídos, entre eles o estudo de Guida et al. (2021), que na v1.0 só tinha entrado por busca manual.
 - **Limite:** a busca não é tão controlada quanto a do PubMed, porque o índice tem ranqueamento e variações de grafia. Por isso a triagem dessa base foi a mais trabalhosa.
 
 ## Bases de acesso restrito (Portal de Periódicos da CAPES)

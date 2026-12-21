@@ -1,4 +1,4 @@
-"""Search configuration (v2.0): Boolean strings, period and databases.
+"""Search configuration (v2.4): Boolean strings, period and databases.
 
 Every string actually executed is stored here, with the syntax of each database.
 B1 = knee (narrow: knee OA + MRI + deep learning + task); B2 = temporomandibular joint
