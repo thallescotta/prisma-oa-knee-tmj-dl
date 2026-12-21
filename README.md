@@ -98,11 +98,11 @@ Os descritores vêm do DeCS/MeSH (BVS): Osteoartrite (D010003), Osteoartrite do 
 |---|---|---|
 | Busca | Automática nas bases com API; pela interface web no SciELO, na BVS e na SBC | `src/search_*.py`, `docs/bases.md` |
 | T1 – duplicatas | Por PMID, DOI e título, na ordem de `DEDUP_ORDER` | `data/screening_decisions.csv` (CE6) |
-| T2 – título e resumo | **Decisão do revisor**, registrada com o código do critério | `data/screening_decisions.csv` |
+| T2 – título e resumo | **Proposta por IA (Claude) e revisada pelo autor**: todos os registros que passaram na T2 e uma amostra estratificada dos excluídos (ver [`docs/revisao_triagem.md`](docs/revisao_triagem.md)) | `data/screening_decisions.csv`, `data/revisao_triagem.csv` |
 | T3 – acesso ao texto completo | Flag de acesso aberto de cada base, conferida pela licença no Crossref | `data/screening_decisions.csv` (CE5) |
 | Números, tabela e fluxograma | Automáticos, a partir do CSV | `src/prisma_counts.py` |
 
-O código não decide se um artigo entra: ele busca e soma. Cada número do fluxograma corresponde a linhas do CSV, com o código do critério aplicado.
+Os scripts de busca e de contagem não decidem se um artigo entra: eles buscam e somam. Cada número do fluxograma corresponde a linhas do CSV, com o código do critério aplicado.
 
 ## Como reproduzir
 
@@ -136,7 +136,7 @@ assets/       logotipos da UFCI/RJ e do PPGIO
 
 ## Limitações
 
-- Revisão estruturada, não revisão sistemática completa: um único revisor fez a triagem, e não há avaliação de risco de viés.
+- Revisão estruturada, não revisão sistemática completa: um único revisor humano, e não há avaliação de risco de viés. A triagem foi proposta por IA e está sendo revista pelo autor (`docs/revisao_triagem.md`); até a revisão terminar, as decisões de `data/screening_decisions.csv` são as propostas.
 - Scopus B2 (zero relatado, implausível) e Web of Science (consulta recusada pela interface) precisam ser executados de novo. Embase e dblp não foram executadas.
 - Desde a v2.4.0, o CI4 aceita texto obtido pelo Portal CAPES, e não só em acesso aberto. Os 55 registros com CE5 ainda precisam ser buscados pelo Portal CAPES; cada um que for obtido volta para a leitura do texto completo.
 - Dois estudos de acesso aberto foram excluídos por CE10, porque o PDF não pôde ser obtido em 21/11/2026: Manfredonia et al. (2024), cujo download na SciTePress exige CAPTCHA e falhou, e Yan (2021), cujo site (Hindawi/Wiley) bloqueou o acesso. Se forem obtidos depois, voltam para a avaliação de texto completo.
@@ -150,7 +150,7 @@ Pontos que afetam esta revisão e a tese:
 
 | Art. | O que diz | Como se aplica aqui |
 |---|---|---|
-| 3º, I e parágrafo único | A responsabilidade técnica, ética e jurídica é humana e indelegável. Nenhuma decisão de avaliação pode ser tomada exclusivamente por IA | As decisões de triagem e de inclusão (`data/screening_decisions.csv`) são do revisor. O código só busca e soma (ver "O que é automático e o que não é") |
+| 3º, I e parágrafo único | A responsabilidade técnica, ética e jurídica é humana e indelegável. Nenhuma decisão de avaliação pode ser tomada exclusivamente por IA | A triagem foi proposta por IA. Para que a decisão não seja exclusivamente da IA, o autor revê todos os registros que passaram na T2 e uma amostra estratificada dos excluídos, com regra de ampliação (`docs/revisao_triagem.md`). **Em andamento.** |
 | 4º, VII | "Participação intelectual substancial" é a concepção, as hipóteses, o desenho metodológico, a análise, a interpretação e as conclusões, que são do pós-graduando | A pergunta, os critérios, a triagem e a síntese têm de ser do autor |
 | 11 | A portaria vale para todos os sistemas de IA, e não só para a IA generativa, inclusive os embutidos em bases de dados, em ferramentas de busca, de tradução e de revisão textual | Declare também os tradutores e revisores de texto com IA que tiver usado |
 | 14 | O uso de IA na elaboração de dissertações e teses **deve ser declarado no próprio trabalho**, com os sistemas usados e a finalidade | Há uma tabela abaixo; o mesmo conteúdo vai para o texto da qualificação e da tese |
@@ -167,7 +167,8 @@ Uma observação sobre o art. 30: ele está no Capítulo V, que trata de propost
 | Data | Sistema | Finalidade | Revisão humana |
 |---|---|---|---|
 | 21/12/2026 | Claude (Anthropic), via Claude Code | Revisão da consistência da documentação e da metodologia; correção de versão, datas e tabelas em `README.md`, `docs/bases.md`, `src/config.py` e `CITATION.cff` (v2.4.1); sugestão de termos e redação das strings da busca complementar (`docs/busca_complementar.md`); resumo da Portaria CAPES nº 494/2026, conferido com o texto oficial | *[autor: confirmar]* |
-| *[completar]* | *[completar]* | *[usos anteriores: scripts de busca, triagem, síntese, redação etc.]* | *[completar]* |
+| nov./2026 (v1.0 a v2.4) | Claude (Anthropic) | Estrutura do repositório e scripts em Python; execução das buscas com acesso programático; conversão em tabela da lista do Scopus; proposta de classificação de cada registro pelos critérios; organização das referências; documentação (descrito na Seção 3.1.5 da v18 do texto de qualificação) | *[autor: confirmar e completar, por exemplo com a redação de `docs/sintese.md`]* |
+| 21/12/2026 | Claude (Anthropic), via Claude Code | Script e protocolo da revisão da triagem pelo autor (`src/amostra_revisao.py`, `docs/revisao_triagem.md`); correção, neste README, da descrição de quem decidiu a triagem | *[autor: confirmar]* |
 
 ## Como citar
 

@@ -5,7 +5,8 @@ Input:  data/screening_decisions.csv (one row per record: base, id, string, ano,
 Output: data/prisma_counts.json, data/selection_table.md and figures/prisma2020.tex
         (compile the .tex with pdflatex to get the PDF of the diagram).
 
-The title/abstract decisions are made by the reviewer, not by code: this script only
+The title/abstract decisions were proposed by an AI system (Claude) and are reviewed by the author
+(docs/revisao_triagem.md); they are not made by this code: this script only
 aggregates them, so every number of the diagram can be traced back to rows of the CSV.
 
 Usage:  python src/prisma_counts.py
