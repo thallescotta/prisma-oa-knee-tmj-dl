@@ -126,7 +126,8 @@ Os scripts usam só a biblioteca padrão do Python 3.9+. Os resultados das bases
 src/          strings (config.py), scripts de busca, contagem e fluxograma
 data/         screening_decisions.csv (803 registros), scopus_b1_2026-11-22.csv, prisma_counts.json, selection_table.md
 docs/         bases.md (como cada base foi consultada), lista_pdfs.md (dicionário dos 28 estudos, links, licenças),
-              sintese.md (resumo de cada estudo e relação com a tese)
+              sintese.md (resumo de cada estudo e relação com a tese),
+              busca_complementar.md (rascunho das strings B1c e B2c, ainda não executadas)
 references/   included_studies.bib e included_studies.csv
 figures/      prisma2020.tex / .pdf / .png
 pdfs/         PDFs dos incluídos cuja licença permite redistribuição, nomeados pelo número do estudo (E01.pdf...)
@@ -140,6 +141,34 @@ assets/       logotipos da UFCI/RJ e do PPGIO
 - Desde a v2.4.0, o CI4 aceita texto obtido pelo Portal CAPES, e não só em acesso aberto. Os 55 registros com CE5 ainda precisam ser buscados pelo Portal CAPES; cada um que for obtido volta para a leitura do texto completo.
 - Dois estudos de acesso aberto foram excluídos por CE10, porque o PDF não pôde ser obtido em 21/11/2026: Manfredonia et al. (2024), cujo download na SciTePress exige CAPTCHA e falhou, e Yan (2021), cujo site (Hindawi/Wiley) bloqueou o acesso. Se forem obtidos depois, voltam para a avaliação de texto completo.
 - Alguns incluídos vêm de periódicos de menor impacto. A inclusão segue os critérios, não a qualidade do periódico; a qualidade é discutida na síntese da tese.
+
+## Uso de inteligência artificial (Portaria CAPES nº 494/2026)
+
+A Portaria CAPES nº 494/2026 trata do uso de inteligência artificial na pós-graduação. Ela foi publicada no Diário Oficial da União em 14/12/2026 e o texto está em https://mecnormas.mec.gov.br/pesquisa/detalhar/16577.
+
+> ⚠️ **A conferir.** O resumo abaixo veio de uma fonte secundária (vídeo de Ricardo Limongi, https://www.youtube.com/watch?v=-lGoGcagJmc), e não do texto oficial. Antes de citar a portaria na tese, confira cada ponto e o número do artigo no texto publicado.
+
+Pontos que afetam esta revisão:
+
+- **Responsabilidade humana.** Concepção, desenho metodológico, análise, interpretação e conclusões têm de ser do pesquisador. A IA não pode escrever partes substantivas, como a metodologia, sem participação intelectual substancial do autor.
+- **Autoria.** A IA não pode ser autora nem coautora.
+- **Referências.** Citações falsas ou imprecisas são proibidas. Uma busca preliminar de referências com IA é permitida, desde que o pesquisador confira se cada referência existe e se diz o que é atribuído a ela.
+- **Declaração.** O uso de IA tem de ser declarado na dissertação ou na tese, com os sistemas usados e para quê. Os formulários da CAPES vão exigir uma declaração com as plataformas, a finalidade e um atestado de revisão humana. A CAPES ainda vai publicar o modelo. A CAPES pode pedir os registros de uso, por isso convém registrar o uso enquanto se trabalha.
+- **Abrangência.** A portaria vale para todos os sistemas de IA, inclusive os embutidos em ferramentas de tradução, de revisão de texto e de busca.
+- **Defesa oral.** A IA é proibida durante a apresentação e a arguição. A banca deve verificar se o candidato domina o problema, o método, os resultados e as escolhas feitas. Há um prazo de adaptação de 180 dias.
+
+Como este repositório atende a esses pontos:
+
+- Todas as decisões de triagem e de inclusão (`data/screening_decisions.csv`) são do revisor. O código só busca e soma (ver "O que é automático e o que não é").
+- Cada referência incluída tem o PDF ou o link para o texto completo em `docs/lista_pdfs.md`, para que possa ser conferida.
+- Nenhum sistema de IA aparece como autor no `CITATION.cff` nem nos commits.
+
+### Declaração de uso de IA
+
+| Data | Sistema | Finalidade | Revisão humana |
+|---|---|---|---|
+| 21/12/2026 | Claude (Anthropic), via Claude Code | Revisão da consistência da documentação e da metodologia; correção de versão, datas e tabelas em `README.md`, `docs/bases.md`, `src/config.py` e `CITATION.cff` (v2.4.1); sugestão de termos e redação das strings da busca complementar (`docs/busca_complementar.md`) | O autor revisou as alterações antes do commit |
+| *[completar]* | *[completar]* | *[usos anteriores: scripts de busca, triagem, síntese, redação etc.]* | *[completar]* |
 
 ## Como citar
 
