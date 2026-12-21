@@ -144,30 +144,29 @@ assets/       logotipos da UFCI/RJ e do PPGIO
 
 ## Uso de inteligência artificial (Portaria CAPES nº 494/2026)
 
-A Portaria CAPES nº 494/2026 trata do uso de inteligência artificial na pós-graduação. Ela foi publicada no Diário Oficial da União em 14/12/2026 e o texto está em https://mecnormas.mec.gov.br/pesquisa/detalhar/16577.
+A Portaria CAPES nº 494, de 10 de dezembro de 2026, trata do uso de sistemas de IA na pós-graduação *stricto sensu*. Foi publicada no DOU em 14/12/2026 e entrou em vigor na data da publicação (art. 43). O texto está em https://mecnormas.mec.gov.br/pesquisa/detalhar/16577 e foi conferido na íntegra em 21/12/2026. A versão do MEC Normas avisa que não substitui a publicada no DOU.
 
-> ⚠️ **A conferir.** O resumo abaixo veio de uma fonte secundária (vídeo de Ricardo Limongi, https://www.youtube.com/watch?v=-lGoGcagJmc), e não do texto oficial. Antes de citar a portaria na tese, confira cada ponto e o número do artigo no texto publicado.
+Pontos que afetam esta revisão e a tese:
 
-Pontos que afetam esta revisão:
+| Art. | O que diz | Como se aplica aqui |
+|---|---|---|
+| 3º, I e parágrafo único | A responsabilidade técnica, ética e jurídica é humana e indelegável. Nenhuma decisão de avaliação pode ser tomada exclusivamente por IA | As decisões de triagem e de inclusão (`data/screening_decisions.csv`) são do revisor. O código só busca e soma (ver "O que é automático e o que não é") |
+| 4º, VII | "Participação intelectual substancial" é a concepção, as hipóteses, o desenho metodológico, a análise, a interpretação e as conclusões, que são do pós-graduando | A pergunta, os critérios, a triagem e a síntese têm de ser do autor |
+| 11 | A portaria vale para todos os sistemas de IA, e não só para a IA generativa, inclusive os embutidos em bases de dados, em ferramentas de busca, de tradução e de revisão textual | Declare também os tradutores e revisores de texto com IA que tiver usado |
+| 14 | O uso de IA na elaboração de dissertações e teses **deve ser declarado no próprio trabalho**, com os sistemas usados e a finalidade | Há uma tabela abaixo; o mesmo conteúdo vai para o texto da qualificação e da tese |
+| 29 e 31 | São permitidos a revisão de redação, a tradução, o planejamento e os esboços, a busca preliminar de referências (com verificação de cada uma) e a sugestão de hipóteses a partir de insumos do autor. Tudo o que a IA produzir tem de ser verificado e validado pelo usuário | As strings de `docs/busca_complementar.md` foram sugeridas com IA e precisam ser validadas pelo autor antes de serem executadas |
+| 30 | É proibido redigir com IA seções substantivas (hipóteses, metodologia inédita, fundamentação, justificativa) sem participação intelectual substancial, atribuir autoria à IA, usar citações falsas ou imprecisas e delegar à IA o núcleo do esforço intelectual | Nenhum sistema de IA aparece como autor no `CITATION.cff` nem nos commits. Cada referência incluída tem o PDF ou o link em `docs/lista_pdfs.md` |
+| 32 e 39 | Os formulários de propostas e relatórios terão uma "Declaração de Uso de Ferramentas de IA", com as plataformas, as finalidades e o atestado de revisão humana integral. A CAPES ainda vai publicar o modelo | Quando o modelo sair, adaptar a tabela abaixo a ele |
+| 34 | A CAPES pode pedir os registros de uso | Manter a tabela abaixo atualizada a cada uso |
+| 9º §2º, 41 | A IA é proibida durante a apresentação e a arguição da defesa oral. A regra não vale para defesas nos 180 dias seguintes à vigência, isto é, até cerca de 12/06/2027 | O art. 8º fala da defesa do trabalho de conclusão. Confirme no PPGIO se a regra se aplica ao exame de qualificação; de todo modo, não use IA na arguição |
 
-- **Responsabilidade humana.** Concepção, desenho metodológico, análise, interpretação e conclusões têm de ser do pesquisador. A IA não pode escrever partes substantivas, como a metodologia, sem participação intelectual substancial do autor.
-- **Autoria.** A IA não pode ser autora nem coautora.
-- **Referências.** Citações falsas ou imprecisas são proibidas. Uma busca preliminar de referências com IA é permitida, desde que o pesquisador confira se cada referência existe e se diz o que é atribuído a ela.
-- **Declaração.** O uso de IA tem de ser declarado na dissertação ou na tese, com os sistemas usados e para quê. Os formulários da CAPES vão exigir uma declaração com as plataformas, a finalidade e um atestado de revisão humana. A CAPES ainda vai publicar o modelo. A CAPES pode pedir os registros de uso, por isso convém registrar o uso enquanto se trabalha.
-- **Abrangência.** A portaria vale para todos os sistemas de IA, inclusive os embutidos em ferramentas de tradução, de revisão de texto e de busca.
-- **Defesa oral.** A IA é proibida durante a apresentação e a arguição. A banca deve verificar se o candidato domina o problema, o método, os resultados e as escolhas feitas. Há um prazo de adaptação de 180 dias.
+Uma observação sobre o art. 30: ele está no Capítulo V, que trata de propostas, projetos, bolsas e prestação de contas. Para a tese, valem os princípios do art. 3º, a definição do art. 4º, VII, e a declaração do art. 14. Na prática, a regra é a mesma.
 
-Como este repositório atende a esses pontos:
-
-- Todas as decisões de triagem e de inclusão (`data/screening_decisions.csv`) são do revisor. O código só busca e soma (ver "O que é automático e o que não é").
-- Cada referência incluída tem o PDF ou o link para o texto completo em `docs/lista_pdfs.md`, para que possa ser conferida.
-- Nenhum sistema de IA aparece como autor no `CITATION.cff` nem nos commits.
-
-### Declaração de uso de IA
+### Declaração de uso de IA (art. 14)
 
 | Data | Sistema | Finalidade | Revisão humana |
 |---|---|---|---|
-| 21/12/2026 | Claude (Anthropic), via Claude Code | Revisão da consistência da documentação e da metodologia; correção de versão, datas e tabelas em `README.md`, `docs/bases.md`, `src/config.py` e `CITATION.cff` (v2.4.1); sugestão de termos e redação das strings da busca complementar (`docs/busca_complementar.md`) | O autor revisou as alterações antes do commit |
+| 21/12/2026 | Claude (Anthropic), via Claude Code | Revisão da consistência da documentação e da metodologia; correção de versão, datas e tabelas em `README.md`, `docs/bases.md`, `src/config.py` e `CITATION.cff` (v2.4.1); sugestão de termos e redação das strings da busca complementar (`docs/busca_complementar.md`); resumo da Portaria CAPES nº 494/2026, conferido com o texto oficial | *[autor: confirmar]* |
 | *[completar]* | *[completar]* | *[usos anteriores: scripts de busca, triagem, síntese, redação etc.]* | *[completar]* |
 
 ## Como citar
